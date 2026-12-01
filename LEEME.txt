@@ -1,0 +1,73 @@
+MIBOLSILLO 2.0 — BILLETERA PERSONAL PARA ANDROID
+================================================
+Aplicación web progresiva (PWA), en español, montos enteros en pesos chilenos.
+No hay cuentas online, publicidad, analítica, sincronización ni conexión bancaria.
+
+PRUEBA EN EL COMPUTADOR
+1. Extrae el ZIP. Abre index.html con Chrome/Edge para una prueba rápida.
+   Algunos navegadores restringen el almacenamiento para archivos locales. Si falla,
+   en la carpeta extraída ejecuta: python -m http.server 8000
+   y abre http://localhost:8000. No uses el servidor de prueba para datos reales en red.
+2. Registra un gasto de $45.001 de casa, pagado por Yo, dividido entre Yo y Papá.
+   Deberías ver $22.501 como gasto propio y $22.500 por cobrar a Papá.
+3. Registra un ingreso y una compra de tarjeta en cuotas. Revisa Estados e Historial.
+
+INSTALACIÓN ANDROID (PWA, NO APK)
+1. Aloja index.html, manifest.webmanifest, sw.js e iconos en la misma carpeta de un
+   sitio estático HTTPS de confianza. Una opción es GitHub Pages: crea un repositorio,
+   carga los archivos (solo código e iconos), Settings > Pages > Deploy from a branch,
+   selecciona main y / (root), guarda. Usa la dirección HTTPS que muestra Pages.
+   En un repositorio público el código es público; tus movimientos locales no se suben.
+   Nunca subas un respaldo JSON ni archivos con tus finanzas o comprobantes.
+2. Abre esa dirección en Chrome de Android. Menú ⋮ > Agregar a pantalla de inicio >
+   Instalar (el texto varía según navegador). También puede aparecer un botón Instalar
+   MiBolsillo en Más. Abre el icono desde tu pantalla de inicio.
+3. Tras la primera carga completa con conexión, debería funcionar sin conexión.
+   Compruébalo activando modo avión, cerrando y reabriendo la aplicación.
+4. Mantén la misma dirección y navegador. Si cambias de sitio/dispositivo, restaura
+   un respaldo desde Más. Una prueba en archivo local no transfiere datos automáticamente.
+
+USO
+- Perfiles: Yo, Hermana y Papá vienen preconfigurados; puedes agregar y renombrar.
+- Grupo: separa tarjeta de crédito, casa y personal. Puedes crear otras tarjetas
+  y configurar el día de cierre (por defecto 25, editable en Más).
+- Gasto: elige quién pagó y a quién corresponde; divide en partes iguales,
+  porcentajes o montos exactos. La suma conserva cada peso.
+- Tarjeta: se registra el monto total (incluye intereses/cargos si corresponde),
+  cantidad de cuotas y primer mes facturado. El mes sugerido depende del cierre;
+  corrígelo según tu cartola bancaria. No se registra el pago de la tarjeta al banco
+  como otro gasto, ya que duplicaría las compras. No es un conciliador bancario.
+- Ingreso: es siempre del perfil Yo. El resumen muestra ingresos menos gastos propios
+  imputados al mes, no el saldo disponible de una cuenta bancaria.
+- Reembolso: elige quién entrega y recibe, y el mismo grupo de la deuda.
+  Los saldos son entre Yo y cada otro perfil; no calcula deudas entre terceros.
+  Los gastos futuros en cuotas se incorporan en su mes de facturación.
+- Estados: selecciona persona, mes y grupo. Incluye saldo inicial, variación y saldo
+  final. Exporta CSV compatible con Excel o usa Imprimir / PDF; en Android, la opción
+  Guardar como PDF depende de que el sistema tenga disponible el servicio de impresión.
+  No incluye ingresos personales de Yo en estados de otros perfiles.
+- Recurrentes: se generan al abrir/volver a la app, no en segundo plano. Se pueden
+  detener en Más; editar una ocurrencia no modifica las futuras. Ajusta importes
+  variables manualmente; no hay notificaciones programadas.
+- Metas de ahorro: registra aportes/retiros de una meta; no duplican gastos/ingresos.
+- Presupuestos: límites mensuales por categoría sobre gastos del perfil Yo.
+- Comprobantes: se comprimen a JPG (máximo 1000 px) y se guardan en el navegador.
+  El espacio local es limitado, especialmente si agregas muchas fotos.
+- PIN: opcional, bloquea interfaz, no cifra datos; no incluye huella/biometría nativa.
+  Usa el bloqueo del teléfono. Se solicita al abrir o tras más de un minuto en segundo plano.
+
+RESPALDOS Y MIGRACIÓN
+En Más > Exportar respaldo se descarga JSON con movimientos, perfiles y fotos, sin
+cifrar y sin el PIN. Guárdalo en un lugar privado. Restaurar reemplaza el contenido.
+Puedes importar un respaldo de MiBolsillo 1.0; sus movimientos se mantienen y las
+compras antiguas conservan el mes original. Abonos antiguos sin grupo solo aparecen
+al seleccionar Todos los grupos; edítalos si quieres asignarlos a un grupo.
+Si Android elimina los datos de navegación, necesitarás restaurar el respaldo.
+
+PRUEBAS REALIZADAS
+Sintaxis JavaScript verificada con Node. Chromium en tamaño móvil con almacenamiento
+simulado: ingresos, gastos compartidos, cuotas, abonos, estados por persona, CSV,
+metas, presupuesto, recurrentes sin duplicados y respaldo. Se comprobaron 999 casos
+variados de distribución de pesos en cuotas. No se pudo probar instalación real,
+service worker offline ni PIN en origen seguro porque el entorno bloquea navegación
+local. Prueba primero con datos ficticios en tu teléfono.
